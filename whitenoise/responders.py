@@ -28,7 +28,7 @@ NOT_MODIFIED_HEADERS = ('Cache-Control', 'Content-Location', 'Date', 'ETag',
                         'Expires', 'Vary')
 
 
-class StaticFile(object):
+class StaticFile():
 
     def __init__(self, path, headers, encodings=None, stat_cache=None):
         files = self.get_file_stats(path, encodings, stat_cache)
