@@ -158,11 +158,7 @@ class WhiteNoise(object):
             if os.path.isfile(path):
                 return self.redirect(url, url[:-len(self.index_file)])
         else:
-            try:
-                return self.get_static_file(path, url)
-            except IsDirectoryError:
-                if os.path.isfile(os.path.join(path, self.index_file)):
-                    return self.redirect(url, url + '/')
+            pass
         raise MissingFileError(path)
 
     @staticmethod
