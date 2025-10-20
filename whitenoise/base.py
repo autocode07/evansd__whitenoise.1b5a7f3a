@@ -166,17 +166,31 @@ class WhiteNoise(object):
         raise MissingFileError(path)
 
     @staticmethod
+    @staticmethod
     def url_is_canonical(url):
         """
         Check that the URL path does not contain any elements which might be
         used in a path traversal attack
         """
-        if '\\' in url:
+        if not url:
+            return True
+    
+        # Check for absolute paths or paths containing '..'
+        if url.startswith('/') and len(url) > 1:
             return False
-        normalised = normpath(url)
-        if url.endswith('/') and url != '/':
-            normalised += '/'
-        return normalised == url
+    
+        if '..' in url:
+            return False
+    
+        # Normalize the path and compare with original
+        # If they're different, the original wasn't canonical
+        normalized = normpath(url)
+    
+        # normpath can return '.' for empty relative paths, handle this case
+        if normalized == '.':
+            normalized = ''
+    
+        return url == normalized
 
     @staticmethod
     def is_compressed_variant(path, stat_cache=None):
