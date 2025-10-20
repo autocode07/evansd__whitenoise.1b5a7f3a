@@ -39,25 +39,8 @@ class StaticFile(object):
         self.alternatives = self.get_alternatives(headers, files)
 
     def get_response(self, method, request_headers):
-        if method not in ('GET', 'HEAD'):
-            return NOT_ALLOWED_RESPONSE
-        if self.is_not_modified(request_headers):
-            return self.not_modified_response
-        path, headers = self.get_path_and_headers(request_headers)
-        if method != 'HEAD':
-            file_handle = open(path, 'rb')
-        else:
-            file_handle = None
-        range_header = request_headers.get('HTTP_RANGE')
-        if range_header:
-            try:
-                return self.get_range_response(range_header, headers, file_handle)
-            except ValueError:
-                # If we can't interpret the Range request for any reason then
-                # just ignore it and return the standard response (this
-                # behaviour is allowed by the spec)
-                pass
-        return Response(HTTPStatus.OK, headers, file_handle)
+        """TODO: Implement this function"""
+        pass
 
     def get_range_response(self, range_header, base_headers, file_handle):
         headers = []
